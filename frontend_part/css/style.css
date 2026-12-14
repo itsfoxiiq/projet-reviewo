@@ -257,14 +257,19 @@ img {
     object-fit: cover;
 }
 
-/* Couleurs provisoires en attendant les vraies jaquettes */
-.fond-valorant { background: #fd4556; }
-.fond-minecraft { background: #6a8e3a; }
-.fond-gta { background: #d14f9c; }
-.fond-rdr { background: #000; }
+/* Jeu sans jaquette : fond gris avec le nom */
+.sans-image {
+    background: #3a3a3a;
+    font-size: 16px;
+    line-height: 1.25;
+}
 
-/* Jaquette carrée (RDR2) : affichée en entier sans être coupée */
-.fond-rdr img {
+/* Jaquette carrée ou paysage : affichée en entier sur fond noir (ajouté par le PHP) */
+.jaquette-carree {
+    background: #000;
+}
+
+.jaquette-carree img {
     object-fit: contain;
 }
 
@@ -336,6 +341,7 @@ img {
 .note-haute { background: var(--vert); }
 .note-moyenne { background: var(--jaune); }
 .note-basse { background: var(--rouge); }
+.note-vide { background: #d6d6d6; color: #6b6b6b; }
 
 .note-grande {
     width: 72px;
@@ -399,14 +405,19 @@ img {
     gap: 6px;
 }
 
-.auteur span:nth-child(2) {
+.auteur a {
     font-weight: bold;
     color: var(--texte);
 }
 
-/* On cache les ronds avec initiale pour rester sobre */
-.auteur .avatar {
-    display: none;
+/* Message quand une liste est vide */
+.vide {
+    padding: 20px 0;
+    color: var(--gris);
+}
+
+.vide a {
+    color: var(--lien);
 }
 
 .btn-like {
@@ -418,6 +429,10 @@ img {
     font-size: 13px;
     color: var(--gris);
     cursor: pointer;
+}
+
+a.btn-like {
+    display: inline-block;
 }
 
 .btn-like:hover {
@@ -575,6 +590,11 @@ textarea {
     border-left: 4px solid;
 }
 
+/* Message affiché sous l'en-tête après une action */
+.message-haut {
+    margin: 20px 0 0;
+}
+
 .message-erreur {
     background: #fdecea;
     border-color: #c62828;
@@ -672,7 +692,20 @@ textarea {
 
 .actions {
     display: flex;
+    align-items: center;
     gap: 6px;
+}
+
+/* Formulaire d'ajout de jeu (admin) */
+.formulaire-admin {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0 20px;
+    align-items: end;
+}
+
+.formulaire-admin .btn {
+    margin-bottom: 18px;
 }
 
 .defilement {
