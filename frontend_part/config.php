@@ -5,9 +5,6 @@
 
 session_start();
 
-// Paramètres de connexion MySQL (à adapter à votre machine)
-// XAMPP / WAMP : utilisateur "root", mot de passe vide
-// MAMP : utilisateur "root", mot de passe "root"
 $hote = 'localhost';
 $base = 'gamecritic';
 $utilisateur = 'root';
