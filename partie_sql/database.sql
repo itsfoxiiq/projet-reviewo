@@ -84,3 +84,59 @@ SELECT 'Red Dead Redemption 2', 'Action / Aventure',
 WHERE NOT EXISTS (
     SELECT 1 FROM jeux WHERE nom = 'Red Dead Redemption 2'
 );
+
+INSERT INTO jeux (nom, genre, plateforme, editeur, date_sortie)
+SELECT 'The Legend of Zelda: Breath of the Wild', 'Action / Aventure',
+'Switch', 'Nintendo', '2017-03-03'
+WHERE NOT EXISTS (
+    SELECT 1 FROM jeux WHERE nom = 'The Legend of Zelda: Breath of the Wild'
+);
+
+INSERT INTO jeux (nom, genre, plateforme, editeur, date_sortie)
+SELECT 'The Witcher 3: Wild Hunt', 'RPG', 'PC, PlayStation, Xbox',
+'CD Projekt', '2015-05-19'
+WHERE NOT EXISTS (
+    SELECT 1 FROM jeux WHERE nom = 'The Witcher 3: Wild Hunt'
+);
+
+INSERT INTO jeux (nom, genre, plateforme, editeur, date_sortie)
+SELECT 'Cyberpunk 2077', 'RPG', 'PC, PlayStation, Xbox', 'CD Projekt', '2020-12-10'
+WHERE NOT EXISTS (
+    SELECT 1 FROM jeux WHERE nom = 'Cyberpunk 2077'
+);
+
+INSERT INTO jeux (nom, genre, plateforme, editeur, date_sortie)
+SELECT 'Elden Ring', 'RPG', 'PC, PlayStation, Xbox', 'FromSoftware', '2022-02-25'
+WHERE NOT EXISTS (
+    SELECT 1 FROM jeux WHERE nom = 'Elden Ring'
+);
+
+INSERT INTO jeux (nom, genre, plateforme, editeur, date_sortie)
+SELECT 'Horizon Forbidden West', 'Action / Aventure', 'PlayStation', 'Guerrilla Games', '2022-02-18'
+WHERE NOT EXISTS (
+    SELECT 1 FROM jeux WHERE nom = 'Horizon Forbidden West'
+);
+
+INSERT INTO jeux (nom, genre, plateforme, editeur, date_sortie)
+SELECT 'God of War: Ragnarok', 'Action / Aventure', 'PlayStation', 'Santa Monica Studio', '2022-11-09'
+WHERE NOT EXISTS (
+    SELECT 1 FROM jeux WHERE nom = 'God of War: Ragnarok'
+);
+
+INSERT INTO jeux (nom, genre, plateforme, editeur, date_sortie)
+SELECT 'FORTNITE', 'Battle Royale', 'PC, PlayStation, Xbox, Switch', 'Epic Games', '2017-07-21'
+WHERE NOT EXISTS (
+    SELECT 1 FROM jeux WHERE nom = 'FORTNITE'
+);
+
+INSERT INTO jeux (nom, genre, plateforme, editeur, date_sortie)
+SELECT 'FORZA HORIZON 5', 'Course', 'PC, Xbox', 'Playground Games', '2021-11-09'
+WHERE NOT EXISTS (
+    SELECT 1 FROM jeux WHERE nom = 'FORZA HORIZON 5'
+);
+
+INSERT INTO jeux (nom, genre, plateforme, editeur, date_sortie)
+SELECT 'FC 27', 'Simulation de football', 'PC, PlayStation, Xbox', 'EA Sports', '2026-09-29'
+WHERE NOT EXISTS (
+    SELECT 1 FROM jeux WHERE nom = 'FC 27'
+);
