@@ -1,0 +1,744 @@
+/* =========================================================
+   GameCritic - feuille de style
+   ========================================================= */
+
+:root {
+    --noir: #000;
+    --texte: #262626;
+    --gris: #6b6b6b;
+    --gris-clair: #f2f2f2;
+    --trait: #dcdcdc;
+    --lien: #0063cc;
+    --vert: #00ce7a;
+    --jaune: #ffbd3f;
+    --rouge: #ff6874;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    color: var(--texte);
+    background: #fff;
+    line-height: 1.45;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.conteneur {
+    width: 92%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ---------- En-tête ---------- */
+.entete {
+    background: var(--noir);
+    color: #fff;
+}
+
+.entete .conteneur {
+    display: flex;
+    align-items: center;
+    height: 60px;
+    gap: 35px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: -0.5px;
+}
+
+.logo:hover {
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--jaune);
+}
+
+.nav {
+    display: flex;
+    gap: 22px;
+    flex: 1;
+}
+
+.nav a {
+    font-size: 14px;
+    font-weight: bold;
+    color: #ccc;
+}
+
+.nav a:hover,
+.nav a.actif {
+    color: #fff;
+}
+
+.nav-compte {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.entete .btn-contour {
+    background: none;
+    color: #fff;
+    border: none;
+    padding: 0;
+    font-size: 14px;
+}
+
+.entete .btn-principal {
+    background: #fff;
+    color: #000;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn:hover {
+    text-decoration: none;
+    opacity: 0.85;
+}
+
+.btn-principal {
+    background: var(--noir);
+    color: #fff;
+}
+
+.btn-contour {
+    background: #fff;
+    border-color: var(--texte);
+    color: var(--texte);
+}
+
+.btn-danger {
+    background: #fff;
+    border-color: #c62828;
+    color: #c62828;
+}
+
+.btn-petit {
+    padding: 5px 12px;
+    font-size: 13px;
+}
+
+.btn-large {
+    width: 100%;
+    padding: 12px;
+}
+
+/* ---------- Bandeau d'accueil ---------- */
+.banniere {
+    background: var(--gris-clair);
+    border-bottom: 1px solid var(--trait);
+    padding: 35px 0;
+}
+
+.banniere h1 {
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.banniere p {
+    color: var(--gris);
+    margin-bottom: 18px;
+}
+
+.banniere-boutons {
+    display: flex;
+    gap: 10px;
+}
+
+/* ---------- Sections et titres ---------- */
+.section {
+    padding: 30px 0;
+}
+
+.section-titre {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 3px solid var(--noir);
+    padding-bottom: 6px;
+    margin-bottom: 20px;
+}
+
+.section-titre h2 {
+    font-size: 20px;
+}
+
+.section-titre a {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--lien);
+}
+
+.titre-page {
+    padding: 30px 0 5px;
+}
+
+.titre-page h1 {
+    font-size: 30px;
+}
+
+.titre-page p {
+    color: var(--gris);
+}
+
+/* ---------- Grille de jeux ---------- */
+.grille-jeux {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 25px 20px;
+}
+
+.carte-jeu:hover {
+    text-decoration: none;
+}
+
+.carte-jeu:hover h3 {
+    text-decoration: underline;
+}
+
+/* Jaquette : à remplacer par une <img> */
+.carte-jeu-image {
+    aspect-ratio: 3 / 4;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.carte-jeu-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Couleurs provisoires en attendant les vraies jaquettes */
+.fond-valorant { background: #fd4556; }
+.fond-minecraft { background: #6a8e3a; }
+.fond-gta { background: #d14f9c; }
+.fond-rdr { background: #000; }
+
+/* Jaquette carrée (RDR2) : affichée en entier sans être coupée */
+.fond-rdr img {
+    object-fit: contain;
+}
+
+.carte-jeu-contenu {
+    padding-top: 10px;
+}
+
+.carte-jeu-contenu h3 {
+    font-size: 16px;
+    margin-bottom: 3px;
+}
+
+.carte-jeu-infos {
+    color: var(--gris);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.carte-jeu-bas {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--gris);
+}
+
+.carte-jeu-bas .note {
+    order: -1;
+}
+
+/* Genre */
+.badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--gris);
+    margin-bottom: 4px;
+}
+
+/* Rôles */
+.badge-critique,
+.badge-admin {
+    padding: 1px 6px;
+    border-radius: 2px;
+    font-size: 11px;
+    color: #fff;
+    margin: 0;
+    vertical-align: middle;
+}
+
+.badge-critique { background: var(--noir); }
+.badge-admin { background: #c62828; }
+
+/* ---------- Notes ---------- */
+.note {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 17px;
+    color: #000;
+}
+
+.note-haute { background: var(--vert); }
+.note-moyenne { background: var(--jaune); }
+.note-basse { background: var(--rouge); }
+
+.note-grande {
+    width: 72px;
+    height: 72px;
+    font-size: 30px;
+    border-radius: 8px;
+}
+
+/* ---------- Critiques ---------- */
+.liste-critiques {
+    display: flex;
+    flex-direction: column;
+}
+
+.carte-critique {
+    display: flex;
+    gap: 18px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--trait);
+}
+
+.carte-critique-corps {
+    flex: 1;
+}
+
+.carte-critique-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 6px;
+}
+
+.carte-critique h3 {
+    font-size: 17px;
+}
+
+.carte-critique .jeu-lie {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--lien);
+}
+
+.carte-critique p {
+    margin-bottom: 10px;
+}
+
+.carte-critique-bas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--gris);
+}
+
+.auteur {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.auteur span:nth-child(2) {
+    font-weight: bold;
+    color: var(--texte);
+}
+
+/* On cache les ronds avec initiale pour rester sobre */
+.auteur .avatar {
+    display: none;
+}
+
+.btn-like {
+    background: none;
+    border: 1px solid var(--trait);
+    border-radius: 3px;
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--gris);
+    cursor: pointer;
+}
+
+.btn-like:hover {
+    border-color: var(--texte);
+    color: var(--texte);
+}
+
+.btn-like.aime {
+    border-color: var(--texte);
+    color: var(--texte);
+    font-weight: bold;
+}
+
+/* ---------- Filtres ---------- */
+.filtres {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 15px 0;
+    margin: 15px 0 25px;
+    border-top: 1px solid var(--trait);
+    border-bottom: 1px solid var(--trait);
+}
+
+.filtres input,
+.filtres select {
+    flex: 1;
+    min-width: 160px;
+}
+
+/* ---------- Fiche d'un jeu ---------- */
+.fiche-jeu {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 35px;
+    padding: 30px 0;
+    align-items: start;
+}
+
+.fiche-jeu-image {
+    font-size: 24px;
+}
+
+.fiche-jeu h1 {
+    font-size: 34px;
+    line-height: 1.1;
+}
+
+.fiche-jeu-note {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.fiche-jeu-note small {
+    color: var(--gris);
+    font-size: 13px;
+}
+
+.tableau-infos {
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.tableau-infos th,
+.tableau-infos td {
+    text-align: left;
+    padding: 3px 0;
+}
+
+.tableau-infos th {
+    color: var(--gris);
+    font-weight: normal;
+    padding-right: 20px;
+}
+
+/* ---------- Formulaires ---------- */
+.boite-formulaire {
+    max-width: 420px;
+    margin: 40px auto;
+}
+
+.boite-formulaire.large {
+    max-width: 700px;
+}
+
+.boite-formulaire h1 {
+    font-size: 28px;
+    margin-bottom: 4px;
+}
+
+.boite-formulaire > p {
+    color: var(--gris);
+    margin-bottom: 25px;
+}
+
+.champ {
+    margin-bottom: 18px;
+}
+
+.champ label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #b5b5b5;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--texte);
+    background: #fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--noir);
+    outline-offset: -1px;
+}
+
+textarea {
+    min-height: 200px;
+    resize: vertical;
+}
+
+.aide {
+    font-size: 12px;
+    color: var(--gris);
+    margin-top: 4px;
+}
+
+.lien-bas {
+    margin-top: 18px;
+    font-size: 14px;
+    color: var(--gris);
+}
+
+.lien-bas a {
+    color: var(--lien);
+}
+
+.message {
+    padding: 10px 12px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    border-left: 4px solid;
+}
+
+.message-erreur {
+    background: #fdecea;
+    border-color: #c62828;
+}
+
+.message-succes {
+    background: #e6f7ee;
+    border-color: #1b8a4b;
+}
+
+.choix-note {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.choix-note input[type="range"] {
+    padding: 0;
+    border: none;
+    accent-color: var(--noir);
+}
+
+.choix-note output {
+    min-width: 55px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* ---------- Profil ---------- */
+.entete-profil {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 30px 0 20px;
+}
+
+.entete-profil .avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--gris-clair);
+    border: 1px solid var(--trait);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.entete-profil h1 {
+    font-size: 28px;
+}
+
+.stats {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+    color: var(--gris);
+    margin-top: 4px;
+}
+
+.stats strong {
+    color: var(--texte);
+}
+
+/* ---------- Admin ---------- */
+.tableau-admin {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tableau-admin th,
+.tableau-admin td {
+    padding: 10px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--trait);
+}
+
+.tableau-admin th {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--gris);
+    border-bottom: 2px solid var(--noir);
+}
+
+.tableau-admin tbody tr:hover {
+    background: var(--gris-clair);
+}
+
+.tableau-admin select {
+    width: auto;
+    padding: 4px 6px;
+}
+
+.actions {
+    display: flex;
+    gap: 6px;
+}
+
+.defilement {
+    overflow-x: auto;
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+    background: var(--noir);
+    color: #aaa;
+    padding: 25px 0;
+    margin-top: 50px;
+    font-size: 13px;
+}
+
+.pied .conteneur {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 800px) {
+    .entete .conteneur {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 12px 0;
+        gap: 12px 25px;
+    }
+
+    .nav {
+        order: 3;
+        width: 100%;
+        flex: none;
+        overflow-x: auto;
+    }
+
+    .nav-compte {
+        margin-left: auto;
+    }
+
+    .fiche-jeu {
+        grid-template-columns: 140px 1fr;
+        gap: 20px;
+    }
+
+    .fiche-jeu h1 {
+        font-size: 26px;
+    }
+
+    .grille-jeux {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .fiche-jeu {
+        grid-template-columns: 1fr;
+    }
+
+    .fiche-jeu-image {
+        max-width: 180px;
+    }
+
+    .carte-critique-entete {
+        flex-direction: column;
+    }
+}

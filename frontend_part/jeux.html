@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameCritic - Tous les jeux</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="entete">
+        <div class="conteneur">
+            <a href="index.html" class="logo">GAME<span>CRITIC</span></a>
+            <nav class="nav">
+                <a href="index.html">Accueil</a>
+                <a href="jeux.html" class="actif">Jeux</a>
+                <a href="critiques.html">Critiques</a>
+                <a href="ecrire-critique.html">Écrire une critique</a>
+            </nav>
+            <div class="nav-compte">
+                <a href="connexion.html" class="btn btn-contour btn-petit">Connexion</a>
+                <a href="inscription.html" class="btn btn-principal btn-petit">Inscription</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="conteneur">
+        <div class="titre-page">
+            <h1>Tous les jeux</h1>
+            <p>4 jeux</p>
+        </div>
+
+        <!-- Filtres : le PHP pourra lire $_GET['recherche'], $_GET['genre'], $_GET['plateforme'] -->
+        <form class="filtres" action="jeux.html" method="get">
+            <input type="text" name="recherche" placeholder="Rechercher un jeu...">
+            <select name="genre">
+                <option value="">Tous les genres</option>
+                <option value="FPS">FPS</option>
+                <option value="Sandbox">Sandbox</option>
+                <option value="Action / Aventure">Action / Aventure</option>
+            </select>
+            <select name="plateforme">
+                <option value="">Toutes les plateformes</option>
+                <option value="PC">PC</option>
+                <option value="PlayStation">PlayStation</option>
+                <option value="Xbox">Xbox</option>
+                <option value="Switch">Switch</option>
+            </select>
+            <button type="submit" class="btn btn-principal">Filtrer</button>
+        </form>
+
+        <!-- Une carte = une ligne de la table "jeux" (à générer avec une boucle foreach en PHP) -->
+        <div class="grille-jeux">
+            <a href="jeu.html" class="carte-jeu">
+                <div class="carte-jeu-image fond-valorant"><img src="img/valorant.jpg" alt="Jaquette de Valorant"></div>
+                <div class="carte-jeu-contenu">
+                    <span class="badge">FPS</span>
+                    <h3>Valorant</h3>
+                    <p class="carte-jeu-infos">PC · Riot Games · 2020</p>
+                    <div class="carte-jeu-bas">
+                        <span>12 critiques</span>
+                        <span class="note note-haute">8.2</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="jeu.html" class="carte-jeu">
+                <div class="carte-jeu-image fond-minecraft"><img src="img/minecraft.jpg" alt="Jaquette de Minecraft"></div>
+                <div class="carte-jeu-contenu">
+                    <span class="badge">Sandbox</span>
+                    <h3>Minecraft</h3>
+                    <p class="carte-jeu-infos">PC, PlayStation, Xbox, Switch · Mojang · 2011</p>
+                    <div class="carte-jeu-bas">
+                        <span>20 critiques</span>
+                        <span class="note note-haute">9.1</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="jeu.html" class="carte-jeu">
+                <div class="carte-jeu-image fond-gta"><img src="img/gta-vi.jpg" alt="Jaquette de GTA VI"></div>
+                <div class="carte-jeu-contenu">
+                    <span class="badge">Action / Aventure</span>
+                    <h3>GTA VI</h3>
+                    <p class="carte-jeu-infos">PlayStation, Xbox · Rockstar Games · 2026</p>
+                    <div class="carte-jeu-bas">
+                        <span>5 critiques</span>
+                        <span class="note note-haute">8.8</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="jeu.html" class="carte-jeu">
+                <div class="carte-jeu-image fond-rdr"><img src="img/red-dead-redemption-2.jpg" alt="Jaquette de Red Dead Redemption 2"></div>
+                <div class="carte-jeu-contenu">
+                    <span class="badge">Action / Aventure</span>
+                    <h3>Red Dead Redemption 2</h3>
+                    <p class="carte-jeu-infos">PC, PlayStation, Xbox · Rockstar Games · 2018</p>
+                    <div class="carte-jeu-bas">
+                        <span>15 critiques</span>
+                        <span class="note note-haute">9.5</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <footer class="pied">
+        <div class="conteneur">
+            <span>© 2026 GameCritic</span>
+            <span><a href="jeux.html">Jeux</a> · <a href="critiques.html">Critiques</a> · <a href="connexion.html">Connexion</a></span>
+        </div>
+    </footer>
+
+</body>
+</html>

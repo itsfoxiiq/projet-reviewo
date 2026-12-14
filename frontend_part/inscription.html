@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameCritic - Inscription</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="entete">
+        <div class="conteneur">
+            <a href="index.html" class="logo">GAME<span>CRITIC</span></a>
+            <nav class="nav">
+                <a href="index.html">Accueil</a>
+                <a href="jeux.html">Jeux</a>
+                <a href="critiques.html">Critiques</a>
+                <a href="ecrire-critique.html">Écrire une critique</a>
+            </nav>
+            <div class="nav-compte">
+                <a href="connexion.html" class="btn btn-contour btn-petit">Connexion</a>
+                <a href="inscription.html" class="btn btn-principal btn-petit">Inscription</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="conteneur">
+        <div class="boite-formulaire">
+            <h1>Créer un compte</h1>
+            <p>Gratuit, il suffit d'un email.</p>
+
+            <!-- Le rôle n'est pas demandé : il vaut 'utilisateur' par défaut dans la table users -->
+            <form action="#" method="post">
+                <div class="champ">
+                    <label for="pseudo">Pseudo</label>
+                    <input type="text" id="pseudo" name="pseudo" maxlength="50" required>
+                </div>
+
+                <div class="champ">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" maxlength="100" placeholder="vous@exemple.fr" required>
+                </div>
+
+                <div class="champ">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" name="password" minlength="8" required>
+                    <p class="aide">8 caractères minimum.</p>
+                </div>
+
+                <div class="champ">
+                    <label for="password_confirm">Confirmer le mot de passe</label>
+                    <input type="password" id="password_confirm" name="password_confirm" minlength="8" required>
+                </div>
+
+                <button type="submit" class="btn btn-principal btn-large">S'inscrire</button>
+            </form>
+
+            <p class="lien-bas">Déjà inscrit ? <a href="connexion.html">Se connecter</a></p>
+        </div>
+    </main>
+
+    <footer class="pied">
+        <div class="conteneur">
+            <span>© 2026 GameCritic</span>
+            <span><a href="jeux.html">Jeux</a> · <a href="critiques.html">Critiques</a> · <a href="connexion.html">Connexion</a></span>
+        </div>
+    </footer>
+
+</body>
+</html>
