@@ -1,7 +1,4 @@
 <?php
-// Variables à définir avant d'inclure ce fichier :
-// $titre : titre de l'onglet
-// $page  : page active dans le menu ('accueil', 'jeux', 'critiques', 'ecrire', 'admin')
 $titre = $titre ?? 'GameCritic';
 $page = $page ?? '';
 $moi = utilisateur();
