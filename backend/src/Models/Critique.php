@@ -12,12 +12,14 @@ class Critique
     private int $note;
     private string $dateCreation;
     private int $idUser;
+    private int $idJeu;
 
     public function __construct(
         string $titre,
         string $contenu,
         int $note,
         int $idUser,
+        int $idJeu,
         ?int $id = null,
         ?string $dateCreation = null
     ) {
@@ -26,7 +28,8 @@ class Critique
         $this->contenu = $contenu;
         $this->note = $note;
         $this->idUser = $idUser;
-        $this->dateCreation = $dateCreation ?? date('Y-m-d');
+        $this->idJeu = $idJeu;
+        $this->dateCreation = $dateCreation ?? date('Y-m-d H:i:s');
     }
 
     public function getId(): ?int
@@ -57,5 +60,10 @@ class Critique
     public function getIdUser(): int
     {
         return $this->idUser;
+    }
+
+    public function getIdJeu(): int
+    {
+        return $this->idJeu;
     }
 }
