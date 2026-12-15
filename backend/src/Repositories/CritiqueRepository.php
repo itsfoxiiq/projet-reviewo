@@ -15,7 +15,6 @@ class CritiqueRepository
     {
         $this->pdo = $pdo;
     }
-    
     public function create(Critique $critique): int
     {
         $sql = "INSERT INTO critiques
@@ -36,10 +35,9 @@ class CritiqueRepository
 
         return (int) $this->pdo->lastInsertId();
     }
-    
     public function findAll(): array
     {
-        $sql = "SELECT c.*, 
+        $sql = "SELECT c.*,
                        u.pseudo,
                        u.role,
                        j.nom AS nom_jeu,
@@ -54,7 +52,6 @@ class CritiqueRepository
 
         return $statement->fetchAll(PDO::FETCH_ASSOC);
     }
-
     public function findById(int $id): ?array
     {
         $sql = "SELECT c.*,
@@ -81,7 +78,7 @@ class CritiqueRepository
         }
 
     public function findByUser(int $idUser): array
-{
+    {
         $sql = "SELECT c.*,
                        u.pseudo,
                        u.role,

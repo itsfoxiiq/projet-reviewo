@@ -113,7 +113,6 @@ class CritiqueController
             $role !== 'admin'
         );
     }
-    
     public function delete(
         int $id,
         int $idUser,
