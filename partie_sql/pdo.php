@@ -6,13 +6,13 @@ $username = "root";
 $password = "";
 
 try {
-    $connexion = new PDO(
-        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
-        $username,
-        $password
-    );
+    $pdo = new PDO(
+    "mysql:host=127.0.0.1;port=3307;dbname=revieweo;charset=utf8mb4",
+    $username,
+    $password
+);
 
-    $connexion->setAttribute(
+    $pdo->setAttribute(
         PDO::ATTR_ERRMODE,
         PDO::ERRMODE_EXCEPTION
     );

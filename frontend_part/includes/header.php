@@ -1,14 +1,14 @@
 <?php
 $titre = $titre ?? 'GameCritic';
 $page = $page ?? '';
-$moi = utilisateur();
+$moi = function_exists('utilisateur') ? utilisateur() : null;
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= e($titre) ?> - GameCritic</title>
+    <title><?= htmlspecialchars($titre, ENT_QUOTES, 'UTF-8') ?> - GameCritic</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -21,13 +21,13 @@ $moi = utilisateur();
                 <a href="jeux.php" class="<?= $page === 'jeux' ? 'actif' : '' ?>">Jeux</a>
                 <a href="critiques.php" class="<?= $page === 'critiques' ? 'actif' : '' ?>">Critiques</a>
                 <a href="ecrire-critique.php" class="<?= $page === 'ecrire' ? 'actif' : '' ?>">Écrire une critique</a>
-                <?php if (est_admin()): ?>
+                <?php if (function_exists('est_admin') && est_admin()): ?>
                     <a href="admin.php" class="<?= $page === 'admin' ? 'actif' : '' ?>">Admin</a>
                 <?php endif; ?>
             </nav>
             <div class="nav-compte">
                 <?php if ($moi): ?>
-                    <a href="profil.php" class="btn btn-contour btn-petit"><?= e($moi['pseudo']) ?></a>
+                    <a href="profil.php" class="btn btn-contour btn-petit"><?= htmlspecialchars($moi['pseudo'], ENT_QUOTES, 'UTF-8') ?></a>
                     <a href="deconnexion.php" class="btn btn-principal btn-petit">Déconnexion</a>
                 <?php else: ?>
                     <a href="connexion.php" class="btn btn-contour btn-petit">Connexion</a>
@@ -39,8 +39,8 @@ $moi = utilisateur();
 
     <?php if (!empty($_SESSION['flash'])): ?>
         <div class="conteneur">
-            <div class="message message-<?= e($_SESSION['flash']['type']) ?> message-haut">
-                <?= e($_SESSION['flash']['texte']) ?>
+            <div class="message message-<?= htmlspecialchars($_SESSION['flash']['type'], ENT_QUOTES, 'UTF-8') ?> message-haut">
+                <?= htmlspecialchars($_SESSION['flash']['texte'], ENT_QUOTES, 'UTF-8') ?>
             </div>
         </div>
         <?php unset($_SESSION['flash']); ?>
