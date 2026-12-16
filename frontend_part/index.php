@@ -26,7 +26,7 @@ require 'includes/header.php';
         </div>
     </section>
 
-    <<section class="jeux-populaires">
+    <section class="jeux-populaires">
 
     <div class="titre-section">
         <h2>Jeux populaires</h2>
