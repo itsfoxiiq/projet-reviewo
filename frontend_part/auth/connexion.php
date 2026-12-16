@@ -47,26 +47,33 @@ require __DIR__ . '/../includes/header.php';
 ?>
 
 <main class="conteneur">
-    <h1>Connexion</h1>
+    <div class="boite-formulaire">
+        <h1>Connexion</h1>
+        <p>Connectez-vous pour écrire et aimer des critiques.</p>
 
-    <?php if ($erreur): ?>
-        <div class="message message-erreur">
-            <?= htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8') ?>
-        </div>
-    <?php endif; ?>
+        <?php if ($erreur): ?>
+            <div class="message message-erreur">
+                <?= htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8') ?>
+            </div>
+        <?php endif; ?>
 
-    <form method="post" action="connexion.php">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" required
-               value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>">
+        <form method="post" action="connexion.php">
+            <div class="champ">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required autocomplete="email"
+                       value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>">
+            </div>
 
-        <label for="password">Mot de passe</label>
-        <input type="password" id="password" name="password" required>
+            <div class="champ">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" required autocomplete="current-password">
+            </div>
 
-        <button type="submit" class="btn btn-principal">Se connecter</button>
-    </form>
+            <button type="submit" class="btn btn-principal btn-large">Se connecter</button>
+        </form>
 
-    <p>Pas encore de compte ? <a href="inscription.php">Inscris-toi</a></p>
+        <p class="lien-bas">Pas encore de compte ? <a href="inscription.php">Inscris-toi</a></p>
+    </div>
 </main>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

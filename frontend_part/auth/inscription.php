@@ -59,31 +59,48 @@ require __DIR__ . '/../includes/header.php';
 ?>
 
 <main class="conteneur">
-    <h1>Inscription</h1>
+    <div class="boite-formulaire">
+        <h1>Inscription</h1>
+        <p>Créez votre compte pour rejoindre la communauté.</p>
 
-    <?php foreach ($erreurs as $erreur): ?>
-        <div class="message message-erreur">
-            <?= htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8') ?>
-        </div>
-    <?php endforeach; ?>
+        <?php if ($erreurs): ?>
+            <div class="message message-erreur">
+                <?php foreach ($erreurs as $erreur): ?>
+                    <?= htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8') ?><br>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
 
-    <form method="post" action="inscription.php">
-        <label for="pseudo">Pseudo</label>
-        <input type="text" id="pseudo" name="pseudo" required
-               value="<?= htmlspecialchars($pseudo, ENT_QUOTES, 'UTF-8') ?>">
+        <form method="post" action="inscription.php">
+            <div class="champ">
+                <label for="pseudo">Pseudo</label>
+                <input type="text" id="pseudo" name="pseudo" required minlength="3" maxlength="50" autocomplete="username"
+                       value="<?= htmlspecialchars($pseudo, ENT_QUOTES, 'UTF-8') ?>">
+                <p class="aide">Entre 3 et 50 caractères.</p>
+            </div>
 
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" required
-               value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>">
+            <div class="champ">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required autocomplete="email"
+                       value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>">
+            </div>
 
-        <label for="password">Mot de passe</label>
-        <input type="password" id="password" name="password" required minlength="8">
+            <div class="champ">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" required minlength="8" autocomplete="new-password">
+                <p class="aide">8 caractères minimum.</p>
+            </div>
 
-        <label for="password_confirm">Confirmer le mot de passe</label>
-        <input type="password" id="password_confirm" name="password_confirm" required minlength="8">
+            <div class="champ">
+                <label for="password_confirm">Confirmer le mot de passe</label>
+                <input type="password" id="password_confirm" name="password_confirm" required minlength="8" autocomplete="new-password">
+            </div>
 
-        <button type="submit" class="btn btn-principal">Créer mon compte</button>
-    </form>
+            <button type="submit" class="btn btn-principal btn-large">Créer mon compte</button>
+        </form>
+
+        <p class="lien-bas">Déjà un compte ? <a href="connexion.php">Connecte-toi</a></p>
+    </div>
 </main>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

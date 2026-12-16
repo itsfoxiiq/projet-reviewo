@@ -66,11 +66,34 @@ h1, h2, h3, h4, h5, h6 {
     color: #fff;
 }
 
+/* .entete est aussi une .navbar Bootstrap : on annule son padding */
+.entete.navbar {
+    padding: 0;
+}
+
 .entete .conteneur {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    height: 60px;
-    gap: 35px;
+    justify-content: space-between;
+    min-height: 60px;
+    column-gap: 35px;
+}
+
+/* Menu (liens + compte) : prend toute la place restante sur ordinateur */
+.entete .navbar-collapse {
+    align-items: center;
+    gap: 22px;
+}
+
+/* Bouton burger (visible seulement sur mobile) */
+.entete .navbar-toggler {
+    padding: 4px 8px;
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.entete .navbar-toggler:focus {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
 }
 
 .logo {
@@ -799,25 +822,28 @@ textarea {
 }
 
 /* ---------- Responsive ---------- */
+/* Menu burger ouvert (en dessous de 992 px, comme navbar-expand-lg) */
+@media (max-width: 991.98px) {
+    .entete .navbar-collapse {
+        padding: 6px 0 16px;
+    }
+
+    .entete .nav {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .entete .nav a {
+        padding: 10px 0;
+        border-bottom: 1px solid #222;
+    }
+
+    .entete .nav-compte {
+        padding-top: 14px;
+    }
+}
+
 @media (max-width: 800px) {
-    .entete .conteneur {
-        flex-wrap: wrap;
-        height: auto;
-        padding: 12px 0;
-        gap: 12px 25px;
-    }
-
-    .nav {
-        order: 3;
-        width: 100%;
-        flex: none;
-        overflow-x: auto;
-    }
-
-    .nav-compte {
-        margin-left: auto;
-    }
-
     .fiche-jeu {
         grid-template-columns: 140px 1fr;
         gap: 20px;

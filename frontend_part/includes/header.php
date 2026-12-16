@@ -15,28 +15,37 @@ $moi = function_exists('utilisateur') ? utilisateur() : null;
 </head>
 <body>
 
-    <header class="entete">
+    <!-- Barre de navigation Bootstrap : menu burger en dessous de 992 px -->
+    <header class="entete navbar navbar-expand-lg navbar-dark">
         <div class="conteneur">
             <a href="index.php" class="logo">GAME<span>CRITIC</span></a>
-            <nav class="nav">
-                <a href="index.php" class="<?= $page === 'accueil' ? 'actif' : '' ?>">Accueil</a>
-                <a href="jeux.php" class="<?= $page === 'jeux' ? 'actif' : '' ?>">Jeux</a>
-                <a href="critiques.php" class="<?= $page === 'critiques' ? 'actif' : '' ?>">Critiques</a>
-                <?php if (function_exists('est_critique') && est_critique()): ?>
-                    <a href="ecrire-critique.php" class="<?= $page === 'ecrire' ? 'actif' : '' ?>">Écrire une critique</a>
-                <?php endif; ?>
-                <?php if (function_exists('est_admin') && est_admin()): ?>
-                    <a href="admin.php" class="<?= $page === 'admin' ? 'actif' : '' ?>">Admin</a>
-                <?php endif; ?>
-            </nav>
-            <div class="nav-compte">
-                <?php if ($moi): ?>
-                    <a href="profil.php" class="btn btn-contour btn-petit"><?= htmlspecialchars($moi['pseudo'], ENT_QUOTES, 'UTF-8') ?></a>
-                    <a href="deconnexion.php" class="btn btn-principal btn-petit">Déconnexion</a>
-                <?php else: ?>
-                    <a href="connexion.php" class="btn btn-contour btn-petit">Connexion</a>
-                    <a href="inscription.php" class="btn btn-principal btn-petit">Inscription</a>
-                <?php endif; ?>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
+                    aria-controls="menu-principal" aria-expanded="false" aria-label="Ouvrir le menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu-principal">
+                <nav class="nav">
+                    <a href="index.php" class="<?= $page === 'accueil' ? 'actif' : '' ?>">Accueil</a>
+                    <a href="jeux.php" class="<?= $page === 'jeux' ? 'actif' : '' ?>">Jeux</a>
+                    <a href="critiques.php" class="<?= $page === 'critiques' ? 'actif' : '' ?>">Critiques</a>
+                    <?php if (function_exists('est_critique') && est_critique()): ?>
+                        <a href="ecrire-critique.php" class="<?= $page === 'ecrire' ? 'actif' : '' ?>">Écrire une critique</a>
+                    <?php endif; ?>
+                    <?php if (function_exists('est_admin') && est_admin()): ?>
+                        <a href="admin.php" class="<?= $page === 'admin' ? 'actif' : '' ?>">Admin</a>
+                    <?php endif; ?>
+                </nav>
+                <div class="nav-compte">
+                    <?php if ($moi): ?>
+                        <a href="profil.php" class="btn btn-contour btn-petit"><?= htmlspecialchars($moi['pseudo'], ENT_QUOTES, 'UTF-8') ?></a>
+                        <a href="deconnexion.php" class="btn btn-principal btn-petit">Déconnexion</a>
+                    <?php else: ?>
+                        <a href="connexion.php" class="btn btn-contour btn-petit">Connexion</a>
+                        <a href="inscription.php" class="btn btn-principal btn-petit">Inscription</a>
+                    <?php endif; ?>
+                </div>
             </div>
         </div>
     </header>
