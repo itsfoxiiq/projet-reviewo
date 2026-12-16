@@ -415,6 +415,39 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--texte);
 }
 
+/* ---------- Page d'une critique (critique.php) ---------- */
+.detail-critique {
+    max-width: 760px;
+    margin: 30px auto 50px;
+}
+
+.detail-critique .retour {
+    font-size: 14px;
+    color: var(--gris);
+}
+
+.detail-critique .jeu-lie {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--lien);
+}
+
+.detail-critique .auteur {
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--gris);
+}
+
+.detail-critique-contenu {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.lire-suite {
+    font-weight: bold;
+    color: var(--lien);
+}
+
 /* Message quand une liste est vide */
 .vide {
     padding: 20px 0;

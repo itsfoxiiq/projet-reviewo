@@ -1,6 +1,7 @@
 <?php
 // Carte d'un jeu. Variable attendue : $jeu (une ligne de sql_jeux())
 // Un clic affiche les critiques de ce jeu.
+/** @var array $jeu  une ligne de sql_jeux(), fournie par la page qui inclut la carte */
 ?>
 <a href="critiques.php?jeu=<?= (int) $jeu['id'] ?>" class="carte-jeu">
     <?= jaquette($jeu) ?>

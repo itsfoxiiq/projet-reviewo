@@ -1,7 +1,6 @@
 <?php
-// Carte d'une critique. Variables attendues :
-// $critique : une ligne de recuperer_critiques()
-// $avec_jeu : true pour afficher le nom du jeu au-dessus du titre (par défaut)
+/** @var array $critique  une ligne de recuperer_critiques() */
+/** @var bool|null $avec_jeu  true pour afficher le nom du jeu (par défaut) */
 $avec_jeu = $avec_jeu ?? true;
 $moi = utilisateur();
 $peut_modifier = $moi && ($moi['id'] == $critique['id_user'] || $moi['role'] === 'admin');
@@ -15,7 +14,7 @@ $peut_modifier = $moi && ($moi['id'] == $critique['id_user'] || $moi['role'] ===
                 <?php if ($avec_jeu): ?>
                     <a href="critiques.php?jeu=<?= (int) $critique['id_jeu'] ?>" class="jeu-lie"><?= e($critique['nom_jeu']) ?></a>
                 <?php endif; ?>
-                <h3><?= e($critique['titre']) ?></h3>
+                <h3><a href="critique.php?id=<?= (int) $critique['id'] ?>"><?= e($critique['titre']) ?></a></h3>
             </div>
 
             <?php if ($peut_modifier): ?>
@@ -30,7 +29,10 @@ $peut_modifier = $moi && ($moi['id'] == $critique['id_user'] || $moi['role'] ===
             <?php endif; ?>
         </div>
 
-        <p><?= e(extrait($critique['contenu'])) ?></p>
+        <p>
+            <?= e(extrait($critique['contenu'])) ?>
+            <a href="critique.php?id=<?= (int) $critique['id'] ?>" class="lire-suite">Lire la suite</a>
+        </p>
 
         <div class="carte-critique-bas">
             <div class="auteur">
