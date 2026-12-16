@@ -5,7 +5,10 @@ $avec_jeu = $avec_jeu ?? true;
 $moi = utilisateur();
 $peut_modifier = $moi && ($moi['id'] == $critique['id_user'] || $moi['role'] === 'admin');
 ?>
-<article class="carte-critique">
+<article class="carte-critique"
+         data-filter-item
+         data-search="<?= e($critique['titre'] . ' ' . $critique['contenu'] . ' ' . $critique['pseudo'] . ' ' . $critique['nom_jeu']) ?>"
+         data-category="<?= (int) $critique['id_jeu'] ?>">
     <span class="note <?= classe_note($critique['note']) ?>"><?= (int) $critique['note'] ?></span>
 
     <div class="carte-critique-corps">

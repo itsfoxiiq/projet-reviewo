@@ -42,15 +42,17 @@ $page = 'jeux';
 require 'includes/header.php';
 ?>
 
-<main class="conteneur">
+<!-- data-filter-container : la recherche et le genre filtrent en direct (js/filters.js).
+     Le bouton « Filtrer » reste utile pour le tri, et sans JavaScript. -->
+<main class="conteneur" data-filter-container>
     <div class="titre-page">
         <h1>Jeux</h1>
-        <p><?= count($jeux) ?> jeu<?= count($jeux) > 1 ? 'x' : '' ?></p>
+        <p data-filter-count data-singulier="jeu" data-pluriel="jeux"><?= count($jeux) ?> jeu<?= count($jeux) > 1 ? 'x' : '' ?></p>
     </div>
 
     <form action="jeux.php" method="get" class="filtres">
-        <input type="search" name="q" value="<?= e($recherche) ?>" placeholder="Rechercher un jeu">
-        <select name="genre">
+        <input type="search" name="q" value="<?= e($recherche) ?>" placeholder="Rechercher un jeu" data-filter-input>
+        <select name="genre" data-filter-category>
             <option value="">Tous les genres</option>
             <?php foreach ($genres as $g): ?>
                 <option value="<?= e($g) ?>" <?= $g === $genre ? 'selected' : '' ?>><?= e($g) ?></option>
@@ -67,6 +69,7 @@ require 'includes/header.php';
     <?php if (!$jeux): ?>
         <p class="vide">Aucun jeu ne correspond à votre recherche. <a href="jeux.php">Voir tous les jeux</a></p>
     <?php endif; ?>
+    <p class="vide" data-filter-empty hidden>Aucun jeu ne correspond à votre recherche.</p>
 
     <div class="grille-jeux">
         <?php foreach ($jeux as $jeu): ?>

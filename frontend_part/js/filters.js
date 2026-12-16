@@ -41,6 +41,8 @@ document.addEventListener("DOMContentLoaded", () => {
             "[data-filter-item]"
         );
 
+        let nbVisibles = 0;
+
         elements.forEach((element) => {
             const texte = (
                 element.dataset.search ||
@@ -62,7 +64,29 @@ document.addEventListener("DOMContentLoaded", () => {
             element.hidden = !(
                 correspondRecherche && correspondCategorie
             );
+
+            if (!element.hidden) {
+                nbVisibles++;
+            }
         });
+
+        // Compteur (ex : « 3 jeux »), si la page en a un
+        const compteur = conteneur.querySelector("[data-filter-count]");
+
+        if (compteur) {
+            const libelle = nbVisibles > 1
+                ? compteur.dataset.pluriel
+                : compteur.dataset.singulier;
+
+            compteur.textContent = nbVisibles + " " + libelle;
+        }
+
+        // Message « aucun résultat », seulement s'il y avait des éléments à filtrer
+        const messageVide = conteneur.querySelector("[data-filter-empty]");
+
+        if (messageVide) {
+            messageVide.hidden = !(elements.length > 0 && nbVisibles === 0);
+        }
     }
 
     // Recherche textuelle

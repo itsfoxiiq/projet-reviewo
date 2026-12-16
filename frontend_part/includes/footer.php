@@ -8,5 +8,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Likes en AJAX (bouton « J'aime » des critiques) -->
     <script src="js/likes.js"></script>
+    <!-- Filtrage dynamique des listes (pages Jeux et Critiques) -->
+    <script src="js/filters.js"></script>
 </body>
 </html>

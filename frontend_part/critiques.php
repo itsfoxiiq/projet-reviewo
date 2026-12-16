@@ -51,14 +51,17 @@ $page = 'critiques';
 require 'includes/header.php';
 ?>
 
-<main class="conteneur">
+<!-- data-filter-container : la recherche et le choix du jeu filtrent en direct (js/filters.js).
+     Le bouton « Filtrer » reste utile pour le tri, et sans JavaScript. -->
+<main class="conteneur" data-filter-container>
     <div class="titre-page">
         <h1><?= $nom_jeu ? 'Critiques de ' . e($nom_jeu) : 'Critiques' ?></h1>
-        <p><?= count($critiques) ?> critique<?= count($critiques) > 1 ? 's' : '' ?></p>
+        <p data-filter-count data-singulier="critique" data-pluriel="critiques"><?= count($critiques) ?> critique<?= count($critiques) > 1 ? 's' : '' ?></p>
     </div>
 
     <form action="critiques.php" method="get" class="filtres">
-        <select name="jeu">
+        <input type="search" placeholder="Rechercher une critique" aria-label="Rechercher une critique" data-filter-input>
+        <select name="jeu" data-filter-category>
             <option value="">Tous les jeux</option>
             <?php foreach ($jeux as $j): ?>
                 <option value="<?= (int) $j['id'] ?>" <?= $j['id'] == $id_jeu ? 'selected' : '' ?>><?= e($j['nom']) ?></option>
@@ -79,6 +82,7 @@ require 'includes/header.php';
         <?php if (!$critiques): ?>
             <p class="vide">Aucune critique pour l'instant.<?php if (est_critique()): ?> <a href="ecrire-critique.php<?= $id_jeu ? '?jeu=' . $id_jeu : '' ?>">Écrivez la première.</a><?php endif; ?></p>
         <?php endif; ?>
+        <p class="vide" data-filter-empty hidden>Aucune critique ne correspond à votre recherche.</p>
         <?php $avec_jeu = !$id_jeu; ?>
         <?php foreach ($critiques as $critique): ?>
             <?php include 'includes/carte-critique.php'; ?>

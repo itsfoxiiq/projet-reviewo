@@ -3,7 +3,10 @@
 // Un clic affiche les critiques de ce jeu.
 /** @var array $jeu  une ligne de sql_jeux(), fournie par la page qui inclut la carte */
 ?>
-<a href="critiques.php?jeu=<?= (int) $jeu['id'] ?>" class="carte-jeu">
+<a href="critiques.php?jeu=<?= (int) $jeu['id'] ?>" class="carte-jeu"
+   data-filter-item
+   data-search="<?= e($jeu['nom'] . ' ' . $jeu['editeur'] . ' ' . $jeu['plateforme']) ?>"
+   data-category="<?= e($jeu['genre']) ?>">
     <?= jaquette($jeu) ?>
     <div class="carte-jeu-contenu">
         <span class="badge"><?= e($jeu['genre']) ?></span>
