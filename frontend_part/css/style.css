@@ -797,28 +797,16 @@ textarea {
 }
 
 /* ---------- Admin ---------- */
+/* Tableaux Bootstrap (table table-striped table-hover) : on garde juste notre en-tête */
 .tableau-admin {
-    width: 100%;
-    border-collapse: collapse;
     font-size: 14px;
 }
 
-.tableau-admin th,
-.tableau-admin td {
-    padding: 10px 8px;
-    text-align: left;
-    border-bottom: 1px solid var(--trait);
-}
-
-.tableau-admin th {
+.tableau-admin thead th {
     font-size: 12px;
     text-transform: uppercase;
     color: var(--gris);
     border-bottom: 2px solid var(--noir);
-}
-
-.tableau-admin tbody tr:hover {
-    background: var(--gris-clair);
 }
 
 .tableau-admin select {
@@ -842,10 +830,6 @@ textarea {
 
 .formulaire-admin .btn {
     margin-bottom: 18px;
-}
-
-.defilement {
-    overflow-x: auto;
 }
 
 /* ---------- Pied de page ---------- */

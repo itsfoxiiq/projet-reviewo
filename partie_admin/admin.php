@@ -46,9 +46,10 @@ $front = '../frontend_part/';
 
     <section class="section">
         <div class="section-titre"><h2>Utilisateurs</h2></div>
-        <div class="defilement">
-            <table class="tableau-admin">
-                <tr><th>Pseudo</th><th>Email</th><th>Rôle</th></tr>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle tableau-admin">
+                <thead><tr><th>Pseudo</th><th>Email</th><th>Rôle</th></tr></thead>
+                <tbody>
                 <?php foreach ($users as $user): ?>
                     <tr>
                         <td><?= e($user['pseudo']) ?></td>
@@ -56,15 +57,17 @@ $front = '../frontend_part/';
                         <td><?= e($user['role']) ?></td>
                     </tr>
                 <?php endforeach; ?>
+                </tbody>
             </table>
         </div>
     </section>
 
     <section class="section">
         <div class="section-titre"><h2>Jeux enregistrés</h2></div>
-        <div class="defilement">
-            <table class="tableau-admin">
-                <tr><th>Nom</th><th>Genre</th><th>Plateforme</th></tr>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle tableau-admin">
+                <thead><tr><th>Nom</th><th>Genre</th><th>Plateforme</th></tr></thead>
+                <tbody>
                 <?php foreach ($jeux as $jeu): ?>
                     <tr>
                         <td><?= e($jeu['nom']) ?></td>
@@ -72,15 +75,17 @@ $front = '../frontend_part/';
                         <td><?= e($jeu['plateforme']) ?></td>
                     </tr>
                 <?php endforeach; ?>
+                </tbody>
             </table>
         </div>
     </section>
 
     <section class="section">
         <div class="section-titre"><h2>Critiques publiées</h2></div>
-        <div class="defilement">
-            <table class="tableau-admin">
-                <tr><th>Jeu</th><th>Titre de la critique</th><th>Auteur</th></tr>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle tableau-admin">
+                <thead><tr><th>Jeu</th><th>Titre de la critique</th><th>Auteur</th></tr></thead>
+                <tbody>
                 <?php foreach ($critiques as $critique): ?>
                     <tr>
                         <td><?= e($critique['jeu']) ?></td>
@@ -88,6 +93,7 @@ $front = '../frontend_part/';
                         <td><?= e($critique['pseudo']) ?></td>
                     </tr>
                 <?php endforeach; ?>
+                </tbody>
             </table>
         </div>
     </section>

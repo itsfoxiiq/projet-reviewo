@@ -163,8 +163,8 @@ require 'includes/header.php';
         <div class="section-titre">
             <h2>Utilisateurs</h2>
         </div>
-        <div class="defilement">
-            <table class="tableau-admin">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle tableau-admin">
                 <thead>
                     <tr>
                         <th>ID</th>
@@ -218,8 +218,8 @@ require 'includes/header.php';
         <div class="section-titre">
             <h2>Jeux</h2>
         </div>
-        <div class="defilement">
-            <table class="tableau-admin">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle tableau-admin">
                 <thead>
                     <tr>
                         <th>ID</th>
