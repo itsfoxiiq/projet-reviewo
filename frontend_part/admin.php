@@ -235,7 +235,7 @@ require 'includes/header.php';
                     <?php foreach ($jeux as $j): ?>
                         <tr>
                             <td><?= $j['id'] ?></td>
-                            <td><a href="jeu.php?id=<?= $j['id'] ?>"><?= e($j['nom']) ?></a></td>
+                            <td><a href="critiques.php?jeu=<?= (int) $j['id'] ?>"><?= e($j['nom']) ?></a></td>
                             <td><?= e($j['genre']) ?></td>
                             <td><?= e($j['editeur']) ?></td>
                             <td><?= $j['date_sortie'] ? date_courte($j['date_sortie']) : '' ?></td>
