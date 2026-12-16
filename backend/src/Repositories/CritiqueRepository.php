@@ -35,20 +35,36 @@ class CritiqueRepository
 
         return (int) $this->pdo->lastInsertId();
     }
-    public function findAll(): array
+    public function findAll(?int $idJeu = null, string $tri = 'recentes'): array
     {
+        $ordres = [
+            'recentes' => 'c.date_creation DESC',
+            'note' => 'c.note DESC, c.date_creation DESC',
+            'likes' => 'nb_likes DESC, c.date_creation DESC'
+        ];
+
+        $ordre = $ordres[$tri] ?? $ordres['recentes'];
+
         $sql = "SELECT c.*,
                        u.pseudo,
                        u.role,
                        j.nom AS nom_jeu,
                        (SELECT COUNT(*) FROM likes l
-                       WHERE l.id_critique = c.id) AS nb_likes
-                FROM critiques c
-                JOIN users u ON u.id = c.id_user
-                JOIN jeux j ON j.id = c.id_jeu
-                ORDER BY c.date_creation DESC";
+                        WHERE l.id_critique = c.id) AS nb_likes
+            FROM critiques c
+            JOIN users u ON u.id = c.id_user
+            JOIN jeux j ON j.id = c.id_jeu";
 
-        $statement = $this->pdo->query($sql);
+        if ($idJeu !== null) {
+            $sql .= " WHERE c.id_jeu = :id_jeu";
+        }
+
+        $sql .= " ORDER BY " . $ordre;
+
+        $statement = $this->pdo->prepare($sql);
+        $statement->execute(
+            $idJeu !== null ? ['id_jeu' => $idJeu] : []
+        );
 
         return $statement->fetchAll(PDO::FETCH_ASSOC);
     }
