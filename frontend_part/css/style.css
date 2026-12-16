@@ -49,6 +49,11 @@ img {
     display: block;
 }
 
+/* Bootstrap met les titres en semi-gras (500) : on les garde en gras */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: bold;
+}
+
 .conteneur {
     width: 92%;
     max-width: 1100px;
