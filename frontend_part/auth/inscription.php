@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt = $pdo->prepare('INSERT INTO users (pseudo, email, password) VALUES (?, ?, ?)');
         $stmt->execute([$pseudo, $email, $hash]);
 
-        flash('succes', 'Compte créé ! Vous pouvez maintenant vous connecter.');
+        message_flash('Compte créé ! Vous pouvez maintenant vous connecter.', 'succes');
         header('Location: connexion.php');
         exit;
     }
