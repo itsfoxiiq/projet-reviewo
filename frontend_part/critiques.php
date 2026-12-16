@@ -8,18 +8,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'suppr
 
     // L'auteur peut supprimer sa critique, l'admin peut supprimer toutes les critiques
     $id = (int) ($_POST['id'] ?? 0);
-    if (est_admin()) {
-        $requete = $pdo->prepare('DELETE FROM critiques WHERE id = :id');
-        $requete->execute(['id' => $id]);
-    } else {
-        $requete = $pdo->prepare('DELETE FROM critiques WHERE id = :id AND id_user = :moi');
-        $requete->execute(['id' => $id, 'moi' => $moi['id']]);
-    }
-
-    if ($requete->rowCount() > 0) {
-        message_flash('La critique a été supprimée.');
-    } else {
-        message_flash('Vous ne pouvez pas supprimer cette critique.', 'erreur');
+    try {
+        if ($critiqueController->delete($id, (int) $moi['id'], $moi['role'])) {
+            message_flash('La critique a été supprimée.');
+        } else {
+            message_flash('Vous ne pouvez pas supprimer cette critique.', 'erreur');
+        }
+    } catch (InvalidArgumentException $exception) {
+        message_flash($exception->getMessage(), 'erreur');
     }
     rediriger('critiques.php');
 }

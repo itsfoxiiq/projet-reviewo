@@ -1,9 +1,15 @@
 <?php
-// Connexion PDO ($connexion) + session_start()
+// Connexion PDO ($pdo) + session_start()
 require __DIR__ . '/../partie_sql/pdo.php';
 
-$pdo = $connexion;
 $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+
+// Backend des critiques (contrôleur + repository)
+require __DIR__ . '/../backend/autoload.php';
+
+$critiqueController = new App\Controllers\CritiqueController(
+    new App\Repositories\CritiqueRepository($pdo)
+);
 
 // ---------- Affichage ----------
 

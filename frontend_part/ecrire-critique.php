@@ -10,9 +10,7 @@ $id = (int) ($_GET['id'] ?? $_POST['id'] ?? 0);
 $critique = null;
 
 if ($id > 0) {
-    $requete = $pdo->prepare('SELECT * FROM critiques WHERE id = :id');
-    $requete->execute(['id' => $id]);
-    $critique = $requete->fetch();
+    $critique = $critiqueController->show($id);
 
     // Seuls l'auteur et l'admin peuvent modifier une critique
     if (!$critique || ($critique['id_user'] != $moi['id'] && !est_admin())) {
@@ -51,16 +49,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (!$erreurs) {
-        if ($critique) {
-            $requete = $pdo->prepare('UPDATE critiques SET id_jeu = :id_jeu, titre = :titre, note = :note, contenu = :contenu WHERE id = :id');
-            $requete->execute($valeurs + ['id' => $id]);
-            message_flash('Votre critique a été modifiée.');
-        } else {
-            $requete = $pdo->prepare('INSERT INTO critiques (id_jeu, titre, note, contenu, id_user) VALUES (:id_jeu, :titre, :note, :contenu, :id_user)');
-            $requete->execute($valeurs + ['id_user' => $moi['id']]);
-            message_flash('Votre critique a été publiée.');
+        try {
+            if ($critique) {
+                $critiqueController->update(
+                    $id,
+                    $valeurs['titre'],
+                    $valeurs['contenu'],
+                    $valeurs['note'],
+                    (int) $moi['id'],
+                    $valeurs['id_jeu'],
+                    $moi['role']
+                );
+                message_flash('Votre critique a été modifiée.');
+            } else {
+                $critiqueController->store(
+                    $valeurs['titre'],
+                    $valeurs['contenu'],
+                    $valeurs['note'],
+                    (int) $moi['id'],
+                    $valeurs['id_jeu'],
+                    $moi['role']
+                );
+                message_flash('Votre critique a été publiée.');
+            }
+            rediriger('critiques.php?jeu=' . $valeurs['id_jeu']);
+        } catch (InvalidArgumentException $exception) {
+            // Règles du backend (rôle, validation) : on affiche le message sur le formulaire
+            $erreurs[] = $exception->getMessage();
         }
-        rediriger('critiques.php?jeu=' . $valeurs['id_jeu']);
     }
 }
 
