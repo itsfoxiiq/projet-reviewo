@@ -152,8 +152,8 @@ class CritiqueController
             throw new InvalidArgumentException("Le titre ne doit pas dépasser 150 caractères.");
         }
 
-        if (strlen($contenu) < 20) {
-            throw new InvalidArgumentException("La critique doit faire au moins 20 caractères.");
+        if (strlen($contenu) < 1) {
+            throw new InvalidArgumentException("Veuillez entrer un contenu pour la critique.");
         }
 
         if ($note < 0 || $note > 10) {

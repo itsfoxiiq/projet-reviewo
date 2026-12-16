@@ -44,8 +44,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($valeurs['note'] < 0 || $valeurs['note'] > 10) {
         $erreurs[] = 'La note doit être comprise entre 0 et 10.';
     }
-    if (strlen($valeurs['contenu']) < 20) {
-        $erreurs[] = 'La critique doit faire au moins 20 caractères.';
+    if (strlen($valeurs['contenu']) < 1) {
+        $erreurs[] = 'Veuillez entrer un contenu pour la critique.';
     }
 
     if (!$erreurs) {
@@ -129,8 +129,8 @@ require 'includes/header.php';
 
             <div class="champ">
                 <label for="contenu">Votre critique *</label>
-                <textarea id="contenu" name="contenu" minlength="20" required><?= e($valeurs['contenu']) ?></textarea>
-                <p class="aide">20 caractères minimum.</p>
+                <textarea id="contenu" name="contenu" minlength="1" required><?= e($valeurs['contenu']) ?></textarea>
+                <p class="aide">Veuillez entrer un contenu pour la critique.</p>
             </div>
 
             <button type="submit" class="btn btn-principal btn-large"><?= $critique ? 'Enregistrer les modifications' : 'Publier la critique' ?></button>
