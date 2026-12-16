@@ -1183,3 +1183,73 @@ th, td {
     }
 }
 
+
+/* ===== CARROUSEL DES JEUX ===== */
+
+.jeux-populaires {
+    margin: 40px auto;
+    max-width: 1200px;
+    padding: 0 20px;
+}
+
+.titre-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.titre-section h2 {
+    font-size: 26px;
+}
+
+.carrousel-jeux {
+    width: 100%;
+    overflow: hidden;
+}
+
+.defilement-jeux {
+    display: flex;
+    width: max-content;
+}
+.groupe-jeux {
+    display: flex;
+    gap: 20px;
+    padding-right: 20px;
+    flex-shrink: 0;
+}
+
+.carte-jeu {
+    width: 200px;
+    flex-shrink: 0;
+    text-decoration: none;
+    color: inherit;
+}
+
+.carte-jeu img {
+    width: 200px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.carte-jeu:hover img {
+    transform: scale(1.05);
+}
+
+.carte-jeu h3 {
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+    .carte-jeu {
+        width: 150px;
+    }
+
+    .carte-jeu img {
+        width: 150px;
+        height: 210px;
+    }
+}

@@ -26,19 +26,52 @@ require 'includes/header.php';
         </div>
     </section>
 
-    <section class="section">
-        <div class="conteneur">
-            <div class="section-titre">
-                <h2>Jeux populaires</h2>
-                <a href="jeux.php">Tout voir</a>
-            </div>
-            <div class="grille-jeux">
-                <?php foreach ($jeux as $jeu): ?>
-                    <?php include 'includes/carte-jeu.php'; ?>
-                <?php endforeach; ?>
-            </div>
+    <<section class="jeux-populaires">
+
+    <div class="titre-section">
+        <h2>Jeux populaires</h2>
+        <a href="jeux.php">Tout voir</a>
+    </div>
+
+    <div class="carrousel-jeux">
+
+        <div class="defilement-jeux">
+            <div class="groupe-jeux">
+
+            <?php foreach ($jeux as $jeu): ?>
+
+                <a href="jeux.php" class="carte-jeu">
+                    <img
+                        src="img/<?= e($jeu['image']) ?>"
+                        alt="<?= e($jeu['nom']) ?>"
+                    >
+
+                    <h3><?= e($jeu['nom']) ?></h3>
+                </a>
+
+            <?php endforeach; ?>
+
         </div>
-    </section>
+            <?php foreach ($jeux as $jeu): ?>
+
+                <a href="jeux.php" class="carte-jeu">
+
+                    <img
+                        src="img/<?= e($jeu['image']) ?>"
+                        alt="<?= e($jeu['nom']) ?>"
+                    >
+
+                    <h3><?= e($jeu['nom']) ?></h3>
+
+                </a>
+
+            <?php endforeach; ?>
+
+        </div>
+
+    </div>
+
+</section>
 
     <section class="section">
         <div class="conteneur">

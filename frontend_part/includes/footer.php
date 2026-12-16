@@ -10,5 +10,6 @@
     <script src="js/likes.js"></script>
     <!-- Filtrage dynamique des listes (pages Jeux et Critiques) -->
     <script src="js/filters.js"></script>
+    <script src="js/caroussel.js"></script>
 </body>
 </html>
