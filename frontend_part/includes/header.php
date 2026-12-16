@@ -11,7 +11,7 @@ $moi = function_exists('utilisateur') ? utilisateur() : null;
     <title><?= htmlspecialchars($titre, ENT_QUOTES, 'UTF-8') ?> - GameCritic</title>
     <!-- Bootstrap d'abord, puis notre CSS pour garder la main sur le style -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/projet-reviewo/frontend_part/css/style.css?v=2">
 </head>
 <body>
 
@@ -44,6 +44,10 @@ $moi = function_exists('utilisateur') ? utilisateur() : null;
                     <?php else: ?>
                         <a href="connexion.php" class="btn btn-contour btn-petit">Connexion</a>
                         <a href="inscription.php" class="btn btn-principal btn-petit">Inscription</a>
+                    <?php endif; ?>
+                    <?php if ($moi && in_array($moi['role'], ['critique', 'admin'], true)): ?>
+
+                         <a href="dashboard.php"> Mon dashboard</a>
                     <?php endif; ?>
                 </div>
             </div>
