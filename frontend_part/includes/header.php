@@ -22,7 +22,9 @@ $moi = function_exists('utilisateur') ? utilisateur() : null;
                 <a href="index.php" class="<?= $page === 'accueil' ? 'actif' : '' ?>">Accueil</a>
                 <a href="jeux.php" class="<?= $page === 'jeux' ? 'actif' : '' ?>">Jeux</a>
                 <a href="critiques.php" class="<?= $page === 'critiques' ? 'actif' : '' ?>">Critiques</a>
-                <a href="ecrire-critique.php" class="<?= $page === 'ecrire' ? 'actif' : '' ?>">Écrire une critique</a>
+                <?php if (function_exists('est_critique') && est_critique()): ?>
+                    <a href="ecrire-critique.php" class="<?= $page === 'ecrire' ? 'actif' : '' ?>">Écrire une critique</a>
+                <?php endif; ?>
                 <?php if (function_exists('est_admin') && est_admin()): ?>
                     <a href="admin.php" class="<?= $page === 'admin' ? 'actif' : '' ?>">Admin</a>
                 <?php endif; ?>

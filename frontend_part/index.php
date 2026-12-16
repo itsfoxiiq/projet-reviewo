@@ -19,7 +19,9 @@ require 'includes/header.php';
             <p>Notes et avis écrits par les joueurs.</p>
             <div class="banniere-boutons">
                 <a href="jeux.php" class="btn btn-principal">Voir les jeux</a>
-                <a href="ecrire-critique.php" class="btn btn-contour">Écrire une critique</a>
+                <?php if (est_critique()): ?>
+                    <a href="ecrire-critique.php" class="btn btn-contour">Écrire une critique</a>
+                <?php endif; ?>
             </div>
         </div>
     </section>
@@ -46,7 +48,7 @@ require 'includes/header.php';
             </div>
             <div class="liste-critiques">
                 <?php if (!$critiques): ?>
-                    <p class="vide">Aucune critique pour l'instant. <a href="ecrire-critique.php">Écrivez la première.</a></p>
+                    <p class="vide">Aucune critique pour l'instant.<?php if (est_critique()): ?> <a href="ecrire-critique.php">Écrivez la première.</a><?php endif; ?></p>
                 <?php endif; ?>
                 <?php foreach ($critiques as $critique): ?>
                     <?php include 'includes/carte-critique.php'; ?>

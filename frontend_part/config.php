@@ -143,3 +143,8 @@ function recuperer_critiques($pdo, $where = '', $params = [], $ordre = 'c.date_c
     $requete->execute($params);
     return $requete->fetchAll();
 }
+
+// ---------- Rôles ----------
+// est_connecte(), est_critique() et exiger_critique() sont dans auth/auth.php :
+// on les charge ici pour qu'elles soient disponibles sur toutes les pages.
+require_once __DIR__ . '/auth/auth.php';

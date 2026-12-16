@@ -1,6 +1,6 @@
 <?php
 require 'config.php';
-exiger_connexion();
+exiger_critique(); // connecté ET rôle critique ou admin
 
 $moi = utilisateur();
 $erreurs = [];

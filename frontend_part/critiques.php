@@ -70,12 +70,14 @@ require 'includes/header.php';
             <?php endforeach; ?>
         </select>
         <button type="submit" class="btn btn-principal">Filtrer</button>
-        <a href="ecrire-critique.php<?= $id_jeu ? '?jeu=' . $id_jeu : '' ?>" class="btn btn-contour">Écrire une critique</a>
+        <?php if (est_critique()): ?>
+            <a href="ecrire-critique.php<?= $id_jeu ? '?jeu=' . $id_jeu : '' ?>" class="btn btn-contour">Écrire une critique</a>
+        <?php endif; ?>
     </form>
 
     <div class="liste-critiques">
         <?php if (!$critiques): ?>
-            <p class="vide">Aucune critique pour l'instant. <a href="ecrire-critique.php<?= $id_jeu ? '?jeu=' . $id_jeu : '' ?>">Écrivez la première.</a></p>
+            <p class="vide">Aucune critique pour l'instant.<?php if (est_critique()): ?> <a href="ecrire-critique.php<?= $id_jeu ? '?jeu=' . $id_jeu : '' ?>">Écrivez la première.</a><?php endif; ?></p>
         <?php endif; ?>
         <?php $avec_jeu = !$id_jeu; ?>
         <?php foreach ($critiques as $critique): ?>
