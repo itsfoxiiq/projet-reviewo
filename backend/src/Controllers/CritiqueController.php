@@ -47,7 +47,7 @@ class CritiqueController
         int $idJeu,
         string $role
     ): int {
-        if (!in_array($role,['utilisateur', 'critique', 'admin'], true)) {
+        if (!in_array($role, ['critique', 'admin'], true)) {
             throw new InvalidArgumentException("Vous n'avez pas le droit de publier une critique.");
         }
 
@@ -85,7 +85,7 @@ class CritiqueController
             throw new InvalidArgumentException("Identifiant invalide.");
         }
 
-        if (!in_array($role, ['utilisateur', 'critique', 'admin'], true)) {
+        if (!in_array($role, ['critique', 'admin'], true)) {
             throw new InvalidArgumentException("Vous n'avez pas le droit de modifier une critique.");
         }
 
@@ -122,7 +122,7 @@ class CritiqueController
             throw new InvalidArgumentException("Identifiant de critique invalide.");
         }
 
-        if (!in_array($role, ['utilisateur', 'critique', 'admin'], true)) {
+        if (!in_array($role, ['critique', 'admin'], true)) {
             throw new InvalidArgumentException("Vous n'avez pas le droit de supprimer une critique.");
         }
 
