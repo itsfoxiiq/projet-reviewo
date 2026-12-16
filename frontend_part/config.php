@@ -144,6 +144,42 @@ function recuperer_critiques($pdo, $where = '', $params = [], $ordre = 'c.date_c
     return $requete->fetchAll();
 }
 
+// Identifiants des critiques déjà aimées par l'utilisateur connecté (tableau vide si visiteur).
+// La requête n'est faite qu'une fois par page, même si plusieurs cartes l'appellent.
+function critiques_aimees()
+{
+    global $pdo;
+    static $ids = null;
+
+    if ($ids === null) {
+        $ids = [];
+        if (utilisateur()) {
+            $requete = $pdo->prepare('SELECT id_critique FROM likes WHERE id_user = :id_user');
+            $requete->execute(['id_user' => utilisateur()['id']]);
+            $ids = array_map('intval', $requete->fetchAll(PDO::FETCH_COLUMN));
+        }
+    }
+    return $ids;
+}
+
+// ---------- Sécurité : jeton CSRF ----------
+
+// Jeton secret propre à la session, à mettre dans les formulaires et les requêtes AJAX
+function csrf_token()
+{
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+// Vérifie le jeton envoyé (empêche un autre site d'agir à la place de l'utilisateur)
+function csrf_valide($jeton)
+{
+    return is_string($jeton) && !empty($_SESSION['csrf_token'])
+        && hash_equals($_SESSION['csrf_token'], $jeton);
+}
+
 // ---------- Rôles ----------
 // est_connecte(), est_critique() et exiger_critique() sont dans auth/auth.php :
 // on les charge ici pour qu'elles soient disponibles sur toutes les pages.

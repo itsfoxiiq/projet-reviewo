@@ -48,7 +48,7 @@ require 'includes/header.php';
         </div>
 
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4 pt-3 border-top">
-            <span>J'aime (<?= (int) $critique['nb_likes'] ?>)</span>
+            <?php include 'includes/bouton-like.php'; ?>
 
             <?php if ($peut_modifier): ?>
                 <div class="actions">

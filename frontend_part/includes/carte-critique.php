@@ -42,7 +42,7 @@ $peut_modifier = $moi && ($moi['id'] == $critique['id_user'] || $moi['role'] ===
                 <?php endif; ?>
                 <span>· <?= date_courte($critique['date_creation']) ?></span>
             </div>
-            <span>J'aime (<?= (int) $critique['nb_likes'] ?>)</span>
+            <?php include __DIR__ . '/bouton-like.php'; ?>
         </div>
     </div>
 </article>

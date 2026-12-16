@@ -427,6 +427,49 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--gris);
 }
 
+/* Bouton « J'aime » (likes en AJAX, voir js/likes.js) */
+.btn-like {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border: 1px solid var(--trait);
+    border-radius: 20px;
+    background: #fff;
+    font-size: 13px;
+    color: var(--gris);
+    cursor: pointer;
+}
+
+.btn-like:hover {
+    border-color: var(--rouge);
+    color: var(--texte);
+    text-decoration: none;
+}
+
+.btn-like .coeur {
+    color: #b5b5b5;
+    font-size: 15px;
+    line-height: 1;
+}
+
+/* Critique déjà aimée */
+.btn-like.aime {
+    border-color: var(--rouge);
+    background: #fff0f1;
+    color: var(--texte);
+    font-weight: bold;
+}
+
+.btn-like.aime .coeur {
+    color: var(--rouge);
+}
+
+.btn-like:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
 .auteur {
     display: flex;
     align-items: center;
