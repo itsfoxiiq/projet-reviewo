@@ -643,6 +643,11 @@ textarea {
     border-color: #1b8a4b;
 }
 
+.message-info {
+    background: #e8f1fb;
+    border-color: var(--lien);
+}
+
 .choix-note {
     display: flex;
     align-items: center;
@@ -696,6 +701,33 @@ textarea {
 
 .stats strong {
     color: var(--texte);
+}
+
+/* Cartes de statistiques du tableau de bord (profil.php) */
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 100%;
+    padding: 18px 20px;
+    background: var(--gris-clair);
+    border-radius: 8px;
+}
+
+.stat-valeur {
+    font-size: 30px;
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+.stat-valeur small {
+    font-size: 15px;
+    color: var(--gris);
+}
+
+.stat-libelle {
+    font-size: 14px;
+    color: var(--gris);
 }
 
 /* ---------- Admin ---------- */
